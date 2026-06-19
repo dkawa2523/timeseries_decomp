@@ -1,0 +1,6 @@
+name: pod_svd
+rank: 64
+use_weights: false
+rank_sweep:
+  enabled: true
+  k_list: [4, 8, 16, 24, 32, 48, 64]

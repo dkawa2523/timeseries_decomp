@@ -1,0 +1,18 @@
+name: cylinder_flow_re100_142
+bounds:
+  x_min: 0.0
+  x_max: 2.2
+  y_min: 0.0
+  y_max: 0.41
+grid:
+  nx: 64
+  ny: 16
+mask:
+  type: file
+  path: prepared_datasets/cylinder_flow_Re100_142_v1_56cases_u_star_64x16_t194/fluid_mask.npy
+  valid_value: 1
+weights:
+  type: area
+boundary:
+  x: none
+  y: none

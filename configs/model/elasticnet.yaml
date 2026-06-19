@@ -1,0 +1,4 @@
+name: elasticnet
+alpha: 0.001
+l1_ratio: 0.2
+max_iter: 10000

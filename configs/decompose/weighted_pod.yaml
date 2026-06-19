@@ -1,0 +1,6 @@
+name: weighted_pod
+rank: 32
+use_weights: true
+rank_sweep:
+  enabled: true
+  k_list: [4, 8, 16, 32]

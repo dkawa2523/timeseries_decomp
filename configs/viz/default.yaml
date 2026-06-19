@@ -1,0 +1,6 @@
+name: default
+make_plots: true
+make_animation: true
+animation:
+  fps: 8
+  max_cases_per_split: 2

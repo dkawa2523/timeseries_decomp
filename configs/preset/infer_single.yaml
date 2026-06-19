@@ -1,0 +1,20 @@
+workflow: infer_single
+seed: 42
+project:
+  name: nsmd
+  output_root: runs
+  run_name: infer_single
+upstream:
+  train_run: runs/train_compare/latest
+  model_case: best
+query:
+  condition_csv: examples/data/query_condition.csv
+time:
+  mode: linspace
+  start: 0.0
+  stop: 1.0
+  num: 51
+outputs:
+  save_field_csv: true
+  save_npz: true
+  make_animation: true

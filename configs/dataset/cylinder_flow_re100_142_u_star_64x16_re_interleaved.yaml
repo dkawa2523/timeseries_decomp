@@ -1,0 +1,13 @@
+name: cylinder_flow_re100_142_u_star_64x16_re_interleaved
+condition_csv: prepared_datasets/cylinder_flow_Re100_142_v1_56cases_u_star_64x16_t194/conditions_re_interleaved.csv
+sample_id_col: sample_id
+field_path_col: field_csv
+split_col: split
+condition_cols: [Re_case]
+field_schema:
+  x_col: x
+  y_col: y
+  t_col: t
+  value_col: f
+cache:
+  enabled: false

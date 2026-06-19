@@ -1,0 +1,20 @@
+name: disk
+center:
+  x: 0.0
+  y: 0.0
+radius: 1.0
+bounds:
+  x_min: -1.0
+  x_max: 1.0
+  y_min: -1.0
+  y_max: 1.0
+grid:
+  nx: 64
+  ny: 64
+mask:
+  type: disk
+weights:
+  type: area
+boundary:
+  x: none
+  y: none

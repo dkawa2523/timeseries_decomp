@@ -1,0 +1,5 @@
+name: kernel_ridge
+alpha: 1.0
+kernel: rbf
+gamma: null
+max_train_rows: 6000

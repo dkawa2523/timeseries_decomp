@@ -1,0 +1,7 @@
+name: arbitrary_mask_basic
+steps:
+  - name: apply_mask
+  - name: fill_missing
+    method: nearest
+  - name: subtract
+    mode: train_mean_field

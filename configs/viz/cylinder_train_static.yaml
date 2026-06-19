@@ -1,0 +1,7 @@
+name: cylinder_train_static
+make_plots: true
+make_animation: false
+animation:
+  fps: 8
+  max_cases_per_split: 6
+  sample_ids: [case_0006, case_0034, case_0055, case_0003, case_0031, case_0052]

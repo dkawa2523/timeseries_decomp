@@ -1,0 +1,8 @@
+name: windowed_pod
+rank: 16
+window:
+  length: 12
+  stride: 6
+rank_sweep:
+  enabled: true
+  k_list: [4, 8, 16]

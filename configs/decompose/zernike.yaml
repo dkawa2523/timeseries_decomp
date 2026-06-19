@@ -1,0 +1,6 @@
+name: zernike
+max_order: 10
+max_modes: 64
+rank_sweep:
+  enabled: true
+  k_list: [8, 16, 32, 64]

@@ -1,0 +1,7 @@
+name: bop_dmd
+rank: 24
+n_trials: 8
+trial_fraction: 0.8
+rank_sweep:
+  enabled: true
+  k_list: [4, 8, 16, 24]

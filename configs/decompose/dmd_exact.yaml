@@ -1,0 +1,5 @@
+name: dmd_exact
+rank: 24
+rank_sweep:
+  enabled: true
+  k_list: [4, 8, 16, 24]

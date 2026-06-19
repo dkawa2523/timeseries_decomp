@@ -1,0 +1,5 @@
+name: standardize_k
+k: 8
+scale_X: true
+scale_Y: true
+complex_policy: real_imag

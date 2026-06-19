@@ -1,0 +1,27 @@
+workflow: train_compare
+seed: 42
+project:
+  name: nsmd
+  output_root: runs
+  run_name: train_compare
+upstream:
+  decomp_run: runs/decomp_compare/latest
+  case: pod_svd
+train_preprocess: ${load:train_preprocess/standardize_k_time_features}
+eval: ${load:eval/default}
+viz: ${load:viz/default}
+models:
+  - name: ridge
+    model: ridge
+  - name: elasticnet
+    model: elasticnet
+  - name: kernel_ridge
+    model: kernel_ridge
+  - name: gpr
+    model: gpr
+  - name: gbdt
+    model: gbdt
+  - name: svr
+    model: svr
+selection:
+  primary_metric: test_field_rel_l2_mean

@@ -1,0 +1,139 @@
+<html><meta charset='utf-8'><body><h1>Cylinder Flow u_star Interpretation Report</h1>
+<h2>How To Read</h2>
+
+    <p><b>読み方を整理しました。</b> R2は上位POD系でほぼ1に張り付くため、手法差の比較にはrel_l2/MSEを主に使います。</p>
+    <p>分解の良さと学習後の良さは別です。分解再構成が良くても、係数が条件・時間から学習しにくい場合は実用精度が落ちます。</p>
+    <p>DMDや固定基底では、モード番号順が重要度順とは限りません。先頭kだけで判断せず、prefix mode setとfield_greedy mode setを分けて見ます。</p>
+    
+<h2>Decision Graphs</h2>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:390px;margin:8px'><img src='decomp_vs_learning_rel_l2.png' style='width:100%;border:1px solid #ddd'><figcaption>分解としての再構成誤差と、係数学習後の場誤差の差。学習でどれだけ悪化するかを見る図。</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:390px;margin:8px'><img src='learning_model_decomposer_heatmap.png' style='width:100%;border:1px solid #ddd'><figcaption>分解手法と学習モデルの組み合わせ別誤差。モデル選択の相性を見る図。</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:390px;margin:8px'><img src='dmd_variant_rel_l2.png' style='width:100%;border:1px solid #ddd'><figcaption>DMDのprefix mode setとfield_greedy mode setの比較。係数の大きさではなく、field再構成で有効なモード集合を確認する図。</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:390px;margin:8px'><img src='best_learning_rel_l2_vs_re.png' style='width:100%;border:1px solid #ddd'><figcaption>Re方向の外挿・補間で誤差が偏っていないかを見る図。R2よりrel_l2のほうが差が見える。</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:390px;margin:8px'><img src='mode_count_vs_rel_l2_log.png' style='width:100%;border:1px solid #ddd'><figcaption>prefix kでの再構成誤差。R2飽和より差が見えやすい。</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:390px;margin:8px'><img src='first_vs_top_mode_energy.png' style='width:100%;border:1px solid #ddd'><figcaption>先頭5モードと寄与上位5モードの違い。DMDのように重要モードが後ろにある手法の判断用。</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:390px;margin:8px'><img src='topk_mode_energy_cumulative.png' style='width:100%;border:1px solid #ddd'><figcaption>寄与上位kモードでどれだけ係数エネルギーを説明できるか。表現のコンパクトさを見る図。</figcaption></figure>
+<h2>Compact Tables</h2>
+<h3>Decomposition</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>case</th>
+      <th>test_rel_l2_mean</th>
+      <th>test_mse_mean</th>
+      <th>test_r2_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>0.000756</td>
+      <td>7.446586e-07</td>
+      <td>0.999997</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>0.000756</td>
+      <td>7.446586e-07</td>
+      <td>0.999997</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>0.002107</td>
+      <td>5.634690e-06</td>
+      <td>0.999981</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>0.062057</td>
+      <td>4.490005e-03</td>
+      <td>0.984761</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>0.065842</td>
+      <td>5.054395e-03</td>
+      <td>0.982845</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Best Learning Per Decomposer</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>decomposer</th>
+      <th>model</th>
+      <th>test_rel_l2_mean</th>
+      <th>test_mse_mean</th>
+      <th>test_r2_mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>0.049279</td>
+      <td>0.002866</td>
+      <td>0.990275</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>0.049279</td>
+      <td>0.002866</td>
+      <td>0.990275</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>0.077697</td>
+      <td>0.007048</td>
+      <td>0.976081</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Mode Contribution Summary</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>case</th>
+      <th>first_5_energy</th>
+      <th>top_5_energy</th>
+      <th>top_modes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>0.000790</td>
+      <td>0.997076</td>
+      <td>26, 31, 32, 12, 13</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>0.961095</td>
+      <td>0.961095</td>
+      <td>0, 1, 2, 3, 4</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>0.948184</td>
+      <td>0.948184</td>
+      <td>0, 1, 2, 3, 4</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>0.948184</td>
+      <td>0.948184</td>
+      <td>0, 1, 2, 3, 4</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>0.005296</td>
+      <td>0.928134</td>
+      <td>14, 22, 21, 15, 16</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Detailed Reports</h2>
+<ul><li><a href='../r2_mse_plots/r2_mse_report.html'>R2/MSE detail report</a></li><li><a href='../mode_diagnostics/mode_diagnostics_report.html'>Mode diagnostics detail report</a></li></ul></body></html>

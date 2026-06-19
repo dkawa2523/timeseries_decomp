@@ -1,0 +1,5 @@
+name: gbdt
+max_iter: 80
+learning_rate: 0.05
+max_leaf_nodes: 31
+max_targets: 128

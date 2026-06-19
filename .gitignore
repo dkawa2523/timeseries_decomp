@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated or local-heavy artifacts. Selected benchmark report assets may be
+# committed explicitly with git add -f when they are part of documentation.
+runs/
+prepared_datasets/
+cylinder_flow_Re100_142_v1_56cases/

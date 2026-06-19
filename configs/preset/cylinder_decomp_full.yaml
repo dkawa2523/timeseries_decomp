@@ -1,0 +1,34 @@
+workflow: decomp_compare
+seed: 42
+project:
+  name: nsmd
+  output_root: runs/cylinder_flow_u_star_full
+  run_name: decomp_compare
+dataset: ${load:dataset/cylinder_flow_re100_142_u_star_64x16_re_interleaved}
+domain: ${load:domain/cylinder_flow_re100_142_64x16}
+eval: ${load:eval/cylinder_flow}
+viz: ${load:viz/cylinder_representative}
+rank_sweep:
+  enabled: true
+  k_list: [4, 8, 16, 24, 32, 48, 64]
+mode_sets:
+  enabled: true
+  greedy_k_list: [5, 8]
+selection:
+  primary_metric: val_rel_l2_mean
+cases:
+  - name: pod_svd_rank64
+    mode_preprocess: basic
+    decompose: cylinder_pod_svd_rank64
+  - name: weighted_pod_rank64
+    mode_preprocess: basic
+    decompose: cylinder_weighted_pod_rank64
+  - name: windowed_pod_rank32_w48_s24
+    mode_preprocess: basic
+    decompose: cylinder_windowed_pod_rank32_w48_s24
+  - name: dmd_exact_rank48
+    mode_preprocess: basic
+    decompose: cylinder_dmd_exact_rank48
+  - name: windowed_dmd_rank24_w48_s24
+    mode_preprocess: basic
+    decompose: cylinder_windowed_dmd_rank24_w48_s24

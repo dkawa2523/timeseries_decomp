@@ -1,0 +1,6 @@
+name: standardize_k_time_features
+k: 8
+scale_X: true
+scale_Y: true
+complex_policy: real_imag
+time_features: [t, t2, sin_2pi_t, cos_2pi_t]

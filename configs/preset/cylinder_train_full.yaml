@@ -1,0 +1,23 @@
+workflow: train_compare
+seed: 42
+project:
+  name: nsmd
+  output_root: runs/cylinder_flow_u_star_full
+  run_name: train_compare
+upstream:
+  decomp_run: runs/cylinder_flow_u_star_full/decomp_compare/latest
+  case: pod_svd_rank64
+train_preprocess: ${load:train_preprocess/standardize_k_time_features}
+eval: ${load:eval/cylinder_flow}
+viz: ${load:viz/cylinder_train_static}
+models:
+  - name: ridge
+    model: ridge
+  - name: elasticnet
+    model: elasticnet
+  - name: gbdt
+    model: gbdt
+  - name: kernel_ridge_cylinder
+    model: kernel_ridge_cylinder
+selection:
+  primary_metric: val_field_rel_l2_mean

@@ -1,0 +1,938 @@
+<html><meta charset='utf-8'><body><h1>Cylinder Flow u_star Mode Diagnostics</h1>
+<h2>Notes</h2>
+
+    <p>Mode weights are summarized from |coefficient_n(t)| over all cases and time steps. Mode animations show the contribution from top coefficient-energy modes only, without adding back the mean field.</p>
+    <p>For DMD and fixed-basis methods, the first modes are not necessarily the important modes. The cumulative plots compare prefix-order modes against contribution-ranked modes to avoid over-interpreting mode index order.</p>
+    <p>For windowed decomposers, each window is reconstructed with the selected single mode and then averaged over overlapping windows.</p>
+    
+<h2>Top Mode Weights</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>case</th>
+      <th>mode_index</th>
+      <th>mean_abs_coeff</th>
+      <th>rms_abs_coeff</th>
+      <th>p95_abs_coeff</th>
+      <th>max_abs_coeff</th>
+      <th>energy_fraction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>26</td>
+      <td>167.268807</td>
+      <td>877.767634</td>
+      <td>97.094287</td>
+      <td>11006.713347</td>
+      <td>0.651013</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>31</td>
+      <td>96.750969</td>
+      <td>446.031730</td>
+      <td>53.113433</td>
+      <td>5371.923583</td>
+      <td>0.168098</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>32</td>
+      <td>96.750969</td>
+      <td>446.031730</td>
+      <td>53.113433</td>
+      <td>5371.923583</td>
+      <td>0.168098</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>12</td>
+      <td>15.331549</td>
+      <td>76.412090</td>
+      <td>9.849129</td>
+      <td>954.767896</td>
+      <td>0.004933</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>13</td>
+      <td>15.331549</td>
+      <td>76.412090</td>
+      <td>9.849129</td>
+      <td>954.767896</td>
+      <td>0.004933</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>41</td>
+      <td>6.149629</td>
+      <td>21.499628</td>
+      <td>11.896647</td>
+      <td>227.362511</td>
+      <td>0.000391</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>42</td>
+      <td>6.149629</td>
+      <td>21.499628</td>
+      <td>11.896647</td>
+      <td>227.362511</td>
+      <td>0.000391</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>4</td>
+      <td>3.278033</td>
+      <td>14.816386</td>
+      <td>6.593489</td>
+      <td>183.881456</td>
+      <td>0.000185</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>0</td>
+      <td>2.937944</td>
+      <td>3.318709</td>
+      <td>4.841409</td>
+      <td>5.102377</td>
+      <td>0.347833</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>1</td>
+      <td>2.788854</td>
+      <td>3.165327</td>
+      <td>4.669015</td>
+      <td>4.835608</td>
+      <td>0.316424</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>2</td>
+      <td>0.517742</td>
+      <td>2.476902</td>
+      <td>0.581802</td>
+      <td>33.742758</td>
+      <td>0.193754</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>3</td>
+      <td>0.720653</td>
+      <td>1.503542</td>
+      <td>3.409714</td>
+      <td>7.524061</td>
+      <td>0.071394</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>4</td>
+      <td>0.294474</td>
+      <td>0.771113</td>
+      <td>0.991591</td>
+      <td>7.226287</td>
+      <td>0.018779</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>5</td>
+      <td>0.553407</td>
+      <td>0.623766</td>
+      <td>0.912381</td>
+      <td>0.994374</td>
+      <td>0.012288</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>6</td>
+      <td>0.541806</td>
+      <td>0.609889</td>
+      <td>0.893701</td>
+      <td>0.938635</td>
+      <td>0.011747</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>7</td>
+      <td>0.196754</td>
+      <td>0.429803</td>
+      <td>0.362896</td>
+      <td>3.044846</td>
+      <td>0.005834</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>0</td>
+      <td>2.937944</td>
+      <td>3.318709</td>
+      <td>4.841409</td>
+      <td>5.102377</td>
+      <td>0.347833</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>1</td>
+      <td>2.788854</td>
+      <td>3.165327</td>
+      <td>4.669015</td>
+      <td>4.835608</td>
+      <td>0.316424</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>2</td>
+      <td>0.517742</td>
+      <td>2.476902</td>
+      <td>0.581802</td>
+      <td>33.742758</td>
+      <td>0.193754</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>3</td>
+      <td>0.720653</td>
+      <td>1.503542</td>
+      <td>3.409714</td>
+      <td>7.524061</td>
+      <td>0.071394</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>4</td>
+      <td>0.294474</td>
+      <td>0.771113</td>
+      <td>0.991591</td>
+      <td>7.226287</td>
+      <td>0.018779</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>5</td>
+      <td>0.553407</td>
+      <td>0.623766</td>
+      <td>0.912381</td>
+      <td>0.994374</td>
+      <td>0.012288</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>6</td>
+      <td>0.541806</td>
+      <td>0.609889</td>
+      <td>0.893701</td>
+      <td>0.938635</td>
+      <td>0.011747</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>7</td>
+      <td>0.196754</td>
+      <td>0.429803</td>
+      <td>0.362896</td>
+      <td>3.044846</td>
+      <td>0.005834</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>14</td>
+      <td>3.401194</td>
+      <td>23.175671</td>
+      <td>5.064534</td>
+      <td>255.445457</td>
+      <td>0.309062</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>22</td>
+      <td>4.220383</td>
+      <td>22.124939</td>
+      <td>6.936711</td>
+      <td>199.837142</td>
+      <td>0.281673</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>21</td>
+      <td>4.177128</td>
+      <td>22.123904</td>
+      <td>6.936711</td>
+      <td>199.837142</td>
+      <td>0.281647</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>15</td>
+      <td>2.868813</td>
+      <td>6.960178</td>
+      <td>6.208540</td>
+      <td>53.464687</td>
+      <td>0.027875</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>16</td>
+      <td>2.868813</td>
+      <td>6.960178</td>
+      <td>6.208540</td>
+      <td>53.464687</td>
+      <td>0.027875</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>11</td>
+      <td>1.141994</td>
+      <td>4.779515</td>
+      <td>3.283731</td>
+      <td>45.856292</td>
+      <td>0.013145</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>10</td>
+      <td>1.069164</td>
+      <td>4.773529</td>
+      <td>3.283731</td>
+      <td>45.856292</td>
+      <td>0.013112</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>7</td>
+      <td>0.639476</td>
+      <td>4.639510</td>
+      <td>0.786737</td>
+      <td>55.765772</td>
+      <td>0.012386</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>0</td>
+      <td>1.774612</td>
+      <td>3.226830</td>
+      <td>4.414302</td>
+      <td>33.810499</td>
+      <td>0.513682</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>1</td>
+      <td>1.813836</td>
+      <td>2.267449</td>
+      <td>4.390968</td>
+      <td>4.911088</td>
+      <td>0.253640</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>2</td>
+      <td>0.642378</td>
+      <td>1.481508</td>
+      <td>3.087010</td>
+      <td>7.537629</td>
+      <td>0.108280</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>3</td>
+      <td>0.646949</td>
+      <td>1.035808</td>
+      <td>2.333314</td>
+      <td>4.698374</td>
+      <td>0.052930</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>4</td>
+      <td>0.351248</td>
+      <td>0.812438</td>
+      <td>1.073464</td>
+      <td>7.118138</td>
+      <td>0.032563</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>5</td>
+      <td>0.197345</td>
+      <td>0.413639</td>
+      <td>0.458775</td>
+      <td>2.902509</td>
+      <td>0.008441</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>6</td>
+      <td>0.239299</td>
+      <td>0.408876</td>
+      <td>0.442117</td>
+      <td>2.253773</td>
+      <td>0.008248</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>7</td>
+      <td>0.214107</td>
+      <td>0.345926</td>
+      <td>0.678487</td>
+      <td>1.882954</td>
+      <td>0.005903</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Weight Plots</h2>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_energy_cumulative_dmd_exact_rank48.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_energy_cumulative_dmd_exact_rank48.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_by_index_dmd_exact_rank48.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_by_index_dmd_exact_rank48.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_hist_dmd_exact_rank48.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_hist_dmd_exact_rank48.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_energy_cumulative_pod_svd_rank64.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_energy_cumulative_pod_svd_rank64.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_by_index_pod_svd_rank64.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_by_index_pod_svd_rank64.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_hist_pod_svd_rank64.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_hist_pod_svd_rank64.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_energy_cumulative_weighted_pod_rank64.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_energy_cumulative_weighted_pod_rank64.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_by_index_weighted_pod_rank64.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_by_index_weighted_pod_rank64.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_hist_weighted_pod_rank64.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_hist_weighted_pod_rank64.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_energy_cumulative_windowed_dmd_rank24_w48_s24.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_energy_cumulative_windowed_dmd_rank24_w48_s24.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_by_index_windowed_dmd_rank24_w48_s24.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_by_index_windowed_dmd_rank24_w48_s24.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_hist_windowed_dmd_rank24_w48_s24.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_hist_windowed_dmd_rank24_w48_s24.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_energy_cumulative_windowed_pod_rank32_w48_s24.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_energy_cumulative_windowed_pod_rank32_w48_s24.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_by_index_windowed_pod_rank32_w48_s24.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_by_index_windowed_pod_rank32_w48_s24.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='mode_weight_hist_windowed_pod_rank32_w48_s24.png' style='width:100%;border:1px solid #ddd'><figcaption>mode_weight_hist_windowed_pod_rank32_w48_s24.png</figcaption></figure>
+<h2>Mode Animations</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>case</th>
+      <th>sample_id</th>
+      <th>mode_index</th>
+      <th>animation</th>
+      <th>note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0006</td>
+      <td>26</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0006_mode_26.gif'>mode_animation_dmd_exact_rank48_case_0006_mode_26.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0006</td>
+      <td>31</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0006_mode_31.gif'>mode_animation_dmd_exact_rank48_case_0006_mode_31.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0006</td>
+      <td>32</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0006_mode_32.gif'>mode_animation_dmd_exact_rank48_case_0006_mode_32.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0006</td>
+      <td>12</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0006_mode_12.gif'>mode_animation_dmd_exact_rank48_case_0006_mode_12.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0006</td>
+      <td>13</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0006_mode_13.gif'>mode_animation_dmd_exact_rank48_case_0006_mode_13.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0034</td>
+      <td>26</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0034_mode_26.gif'>mode_animation_dmd_exact_rank48_case_0034_mode_26.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0034</td>
+      <td>31</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0034_mode_31.gif'>mode_animation_dmd_exact_rank48_case_0034_mode_31.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0034</td>
+      <td>32</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0034_mode_32.gif'>mode_animation_dmd_exact_rank48_case_0034_mode_32.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0034</td>
+      <td>12</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0034_mode_12.gif'>mode_animation_dmd_exact_rank48_case_0034_mode_12.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0034</td>
+      <td>13</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0034_mode_13.gif'>mode_animation_dmd_exact_rank48_case_0034_mode_13.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0055</td>
+      <td>26</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0055_mode_26.gif'>mode_animation_dmd_exact_rank48_case_0055_mode_26.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0055</td>
+      <td>31</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0055_mode_31.gif'>mode_animation_dmd_exact_rank48_case_0055_mode_31.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0055</td>
+      <td>32</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0055_mode_32.gif'>mode_animation_dmd_exact_rank48_case_0055_mode_32.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0055</td>
+      <td>12</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0055_mode_12.gif'>mode_animation_dmd_exact_rank48_case_0055_mode_12.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>case_0055</td>
+      <td>13</td>
+      <td><a href='mode_animation_dmd_exact_rank48_case_0055_mode_13.gif'>mode_animation_dmd_exact_rank48_case_0055_mode_13.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0006</td>
+      <td>0</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0006_mode_00.gif'>mode_animation_pod_svd_rank64_case_0006_mode_00.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0006</td>
+      <td>1</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0006_mode_01.gif'>mode_animation_pod_svd_rank64_case_0006_mode_01.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0006</td>
+      <td>2</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0006_mode_02.gif'>mode_animation_pod_svd_rank64_case_0006_mode_02.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0006</td>
+      <td>3</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0006_mode_03.gif'>mode_animation_pod_svd_rank64_case_0006_mode_03.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0006</td>
+      <td>4</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0006_mode_04.gif'>mode_animation_pod_svd_rank64_case_0006_mode_04.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0034</td>
+      <td>0</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0034_mode_00.gif'>mode_animation_pod_svd_rank64_case_0034_mode_00.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0034</td>
+      <td>1</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0034_mode_01.gif'>mode_animation_pod_svd_rank64_case_0034_mode_01.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0034</td>
+      <td>2</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0034_mode_02.gif'>mode_animation_pod_svd_rank64_case_0034_mode_02.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0034</td>
+      <td>3</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0034_mode_03.gif'>mode_animation_pod_svd_rank64_case_0034_mode_03.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0034</td>
+      <td>4</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0034_mode_04.gif'>mode_animation_pod_svd_rank64_case_0034_mode_04.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0055</td>
+      <td>0</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0055_mode_00.gif'>mode_animation_pod_svd_rank64_case_0055_mode_00.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0055</td>
+      <td>1</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0055_mode_01.gif'>mode_animation_pod_svd_rank64_case_0055_mode_01.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0055</td>
+      <td>2</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0055_mode_02.gif'>mode_animation_pod_svd_rank64_case_0055_mode_02.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0055</td>
+      <td>3</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0055_mode_03.gif'>mode_animation_pod_svd_rank64_case_0055_mode_03.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>case_0055</td>
+      <td>4</td>
+      <td><a href='mode_animation_pod_svd_rank64_case_0055_mode_04.gif'>mode_animation_pod_svd_rank64_case_0055_mode_04.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0006</td>
+      <td>0</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0006_mode_00.gif'>mode_animation_weighted_pod_rank64_case_0006_mode_00.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0006</td>
+      <td>1</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0006_mode_01.gif'>mode_animation_weighted_pod_rank64_case_0006_mode_01.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0006</td>
+      <td>2</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0006_mode_02.gif'>mode_animation_weighted_pod_rank64_case_0006_mode_02.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0006</td>
+      <td>3</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0006_mode_03.gif'>mode_animation_weighted_pod_rank64_case_0006_mode_03.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0006</td>
+      <td>4</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0006_mode_04.gif'>mode_animation_weighted_pod_rank64_case_0006_mode_04.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0034</td>
+      <td>0</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0034_mode_00.gif'>mode_animation_weighted_pod_rank64_case_0034_mode_00.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0034</td>
+      <td>1</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0034_mode_01.gif'>mode_animation_weighted_pod_rank64_case_0034_mode_01.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0034</td>
+      <td>2</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0034_mode_02.gif'>mode_animation_weighted_pod_rank64_case_0034_mode_02.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0034</td>
+      <td>3</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0034_mode_03.gif'>mode_animation_weighted_pod_rank64_case_0034_mode_03.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0034</td>
+      <td>4</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0034_mode_04.gif'>mode_animation_weighted_pod_rank64_case_0034_mode_04.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0055</td>
+      <td>0</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0055_mode_00.gif'>mode_animation_weighted_pod_rank64_case_0055_mode_00.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0055</td>
+      <td>1</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0055_mode_01.gif'>mode_animation_weighted_pod_rank64_case_0055_mode_01.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0055</td>
+      <td>2</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0055_mode_02.gif'>mode_animation_weighted_pod_rank64_case_0055_mode_02.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0055</td>
+      <td>3</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0055_mode_03.gif'>mode_animation_weighted_pod_rank64_case_0055_mode_03.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>case_0055</td>
+      <td>4</td>
+      <td><a href='mode_animation_weighted_pod_rank64_case_0055_mode_04.gif'>mode_animation_weighted_pod_rank64_case_0055_mode_04.gif</a></td>
+      <td>top contribution mode; single-mode inverse contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0006</td>
+      <td>14</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_14.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_14.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0006</td>
+      <td>22</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_22.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_22.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0006</td>
+      <td>21</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_21.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_21.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0006</td>
+      <td>15</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_15.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_15.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0006</td>
+      <td>16</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_16.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0006_mode_16.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0034</td>
+      <td>14</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_14.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_14.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0034</td>
+      <td>22</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_22.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_22.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0034</td>
+      <td>21</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_21.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_21.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0034</td>
+      <td>15</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_15.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_15.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0034</td>
+      <td>16</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_16.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0034_mode_16.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0055</td>
+      <td>14</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_14.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_14.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0055</td>
+      <td>22</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_22.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_22.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0055</td>
+      <td>21</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_21.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_21.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0055</td>
+      <td>15</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_15.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_15.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>case_0055</td>
+      <td>16</td>
+      <td><a href='mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_16.gif'>mode_animation_windowed_dmd_rank24_w48_s24_case_0055_mode_16.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0006</td>
+      <td>0</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_00.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_00.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0006</td>
+      <td>1</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_01.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_01.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0006</td>
+      <td>2</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_02.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_02.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0006</td>
+      <td>3</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_03.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_03.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0006</td>
+      <td>4</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_04.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0006_mode_04.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0034</td>
+      <td>0</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_00.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_00.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0034</td>
+      <td>1</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_01.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_01.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0034</td>
+      <td>2</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_02.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_02.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0034</td>
+      <td>3</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_03.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_03.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0034</td>
+      <td>4</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_04.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0034_mode_04.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0055</td>
+      <td>0</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_00.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_00.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0055</td>
+      <td>1</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_01.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_01.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0055</td>
+      <td>2</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_02.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_02.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0055</td>
+      <td>3</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_03.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_03.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>case_0055</td>
+      <td>4</td>
+      <td><a href='mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_04.gif'>mode_animation_windowed_pod_rank32_w48_s24_case_0055_mode_04.gif</a></td>
+      <td>top contribution mode; windowed exact contribution</td>
+    </tr>
+  </tbody>
+</table></body></html>

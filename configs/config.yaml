@@ -1,0 +1,6 @@
+preset: decomp_mvp
+seed: 42
+project:
+  name: nsmd
+  output_root: runs
+  run_name: null

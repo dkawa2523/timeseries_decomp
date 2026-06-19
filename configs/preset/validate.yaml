@@ -1,0 +1,8 @@
+workflow: validate_dataset
+seed: 42
+project:
+  name: nsmd
+  output_root: runs
+  run_name: validate_dataset
+dataset: ${load:dataset/csv_tables}
+domain: ${load:domain/rectangle}

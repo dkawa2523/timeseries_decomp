@@ -1,0 +1,6 @@
+name: svr
+C: 10.0
+epsilon: 0.01
+kernel: rbf
+max_train_rows: 10000
+max_targets: 64

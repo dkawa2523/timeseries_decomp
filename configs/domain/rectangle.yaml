@@ -1,0 +1,16 @@
+name: rectangle
+bounds:
+  x_min: 0.0
+  x_max: 1.0
+  y_min: 0.0
+  y_max: 1.0
+grid:
+  nx: 32
+  ny: 32
+mask:
+  type: full
+weights:
+  type: uniform
+boundary:
+  x: none
+  y: none

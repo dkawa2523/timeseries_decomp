@@ -1,0 +1,511 @@
+<html><meta charset='utf-8'><body><h1>Cylinder Flow u_star R2/MSE Diagnostics</h1>
+<h2>Decomposition R2/MSE Leaderboard</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>case</th>
+      <th>test_rel_l2_mean</th>
+      <th>test_rel_l2_p95</th>
+      <th>test_mse_mean</th>
+      <th>test_mse_p95</th>
+      <th>test_rmse_mean</th>
+      <th>test_rmse_p95</th>
+      <th>test_mae_mean</th>
+      <th>test_mae_p95</th>
+      <th>test_max_abs_mean</th>
+      <th>test_max_abs_p95</th>
+      <th>test_r2_mean</th>
+      <th>test_r2_p95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>0.000756</td>
+      <td>0.001192</td>
+      <td>7.446586e-07</td>
+      <td>0.000002</td>
+      <td>0.000817</td>
+      <td>0.001287</td>
+      <td>0.000455</td>
+      <td>0.000651</td>
+      <td>0.020731</td>
+      <td>0.046527</td>
+      <td>0.999997</td>
+      <td>0.999999</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>0.000756</td>
+      <td>0.001192</td>
+      <td>7.446586e-07</td>
+      <td>0.000002</td>
+      <td>0.000817</td>
+      <td>0.001287</td>
+      <td>0.000455</td>
+      <td>0.000651</td>
+      <td>0.020731</td>
+      <td>0.046527</td>
+      <td>0.999997</td>
+      <td>0.999999</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>0.002107</td>
+      <td>0.003122</td>
+      <td>5.634690e-06</td>
+      <td>0.000012</td>
+      <td>0.002275</td>
+      <td>0.003371</td>
+      <td>0.000811</td>
+      <td>0.001176</td>
+      <td>0.062986</td>
+      <td>0.087429</td>
+      <td>0.999981</td>
+      <td>0.999991</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>0.062057</td>
+      <td>0.062168</td>
+      <td>4.490005e-03</td>
+      <td>0.004506</td>
+      <td>0.067007</td>
+      <td>0.067129</td>
+      <td>0.005839</td>
+      <td>0.006411</td>
+      <td>2.058770</td>
+      <td>2.058770</td>
+      <td>0.984761</td>
+      <td>0.984813</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>0.065842</td>
+      <td>0.065881</td>
+      <td>5.054395e-03</td>
+      <td>0.005058</td>
+      <td>0.071094</td>
+      <td>0.071116</td>
+      <td>0.009414</td>
+      <td>0.009502</td>
+      <td>1.787877</td>
+      <td>1.787877</td>
+      <td>0.982845</td>
+      <td>0.982900</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Decomposition Graphs</h2>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_r2_vs_re.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_r2_vs_re.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_mse_vs_re.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_mse_vs_re.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_leaderboard_r2.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_leaderboard_r2.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_leaderboard_mse.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_leaderboard_mse.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_mode_count_vs_r2_all.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_mode_count_vs_r2_all.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_mode_count_vs_r2_raw_all.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_mode_count_vs_r2_raw_all.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_mode_count_vs_mse_all.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_mode_count_vs_mse_all.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_pod_svd_rank64_case_0006.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_pod_svd_rank64_case_0006.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_pod_svd_rank64_case_0034.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_pod_svd_rank64_case_0034.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_pod_svd_rank64_case_0055.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_pod_svd_rank64_case_0055.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_pod_svd_rank64_case_0003.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_pod_svd_rank64_case_0003.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_pod_svd_rank64_case_0031.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_pod_svd_rank64_case_0031.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_pod_svd_rank64_case_0052.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_pod_svd_rank64_case_0052.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_weighted_pod_rank64_case_0006.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_weighted_pod_rank64_case_0006.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_weighted_pod_rank64_case_0034.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_weighted_pod_rank64_case_0034.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_weighted_pod_rank64_case_0055.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_weighted_pod_rank64_case_0055.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_weighted_pod_rank64_case_0003.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_weighted_pod_rank64_case_0003.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_weighted_pod_rank64_case_0031.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_weighted_pod_rank64_case_0031.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_weighted_pod_rank64_case_0052.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_weighted_pod_rank64_case_0052.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_windowed_pod_rank32_w48_s24_case_0006.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_windowed_pod_rank32_w48_s24_case_0006.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_windowed_pod_rank32_w48_s24_case_0034.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_windowed_pod_rank32_w48_s24_case_0034.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_windowed_pod_rank32_w48_s24_case_0055.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_windowed_pod_rank32_w48_s24_case_0055.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_windowed_pod_rank32_w48_s24_case_0003.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_windowed_pod_rank32_w48_s24_case_0003.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_windowed_pod_rank32_w48_s24_case_0031.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_windowed_pod_rank32_w48_s24_case_0031.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='decomp_parity_windowed_pod_rank32_w48_s24_case_0052.png' style='width:100%;border:1px solid #ddd'><figcaption>decomp_parity_windowed_pod_rank32_w48_s24_case_0052.png</figcaption></figure>
+<h2>Learning R2/MSE Leaderboard</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>decomposer</th>
+      <th>model</th>
+      <th>pipeline</th>
+      <th>test_rel_l2_mean</th>
+      <th>test_rel_l2_p95</th>
+      <th>test_mse_mean</th>
+      <th>test_mse_p95</th>
+      <th>test_rmse_mean</th>
+      <th>test_rmse_p95</th>
+      <th>test_mae_mean</th>
+      <th>test_mae_p95</th>
+      <th>test_max_abs_mean</th>
+      <th>test_max_abs_p95</th>
+      <th>test_r2_mean</th>
+      <th>test_r2_p95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>pod_svd_rank64_k64_prefix_64_1/kernel_ridge_cylinder</td>
+      <td>0.049279</td>
+      <td>0.058541</td>
+      <td>0.002866</td>
+      <td>0.004018</td>
+      <td>0.053211</td>
+      <td>0.063214</td>
+      <td>0.026737</td>
+      <td>0.034098</td>
+      <td>0.664918</td>
+      <td>0.759743</td>
+      <td>0.990275</td>
+      <td>0.992075</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>weighted_pod_rank64_k64_prefix_64/kernel_ridge_cylinder</td>
+      <td>0.049279</td>
+      <td>0.058541</td>
+      <td>0.002866</td>
+      <td>0.004018</td>
+      <td>0.053211</td>
+      <td>0.063214</td>
+      <td>0.026737</td>
+      <td>0.034098</td>
+      <td>0.664918</td>
+      <td>0.759743</td>
+      <td>0.990275</td>
+      <td>0.992075</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>gbdt</td>
+      <td>weighted_pod_rank64_k64_prefix_64/gbdt</td>
+      <td>0.060767</td>
+      <td>0.074656</td>
+      <td>0.004382</td>
+      <td>0.006559</td>
+      <td>0.065612</td>
+      <td>0.080582</td>
+      <td>0.040175</td>
+      <td>0.048149</td>
+      <td>0.599536</td>
+      <td>0.755950</td>
+      <td>0.985118</td>
+      <td>0.988058</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>gbdt</td>
+      <td>pod_svd_rank64_k64_prefix_64_1/gbdt</td>
+      <td>0.060767</td>
+      <td>0.074656</td>
+      <td>0.004382</td>
+      <td>0.006559</td>
+      <td>0.065612</td>
+      <td>0.080582</td>
+      <td>0.040175</td>
+      <td>0.048149</td>
+      <td>0.599536</td>
+      <td>0.755950</td>
+      <td>0.985118</td>
+      <td>0.988058</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>dmd_exact_rank48_k48_prefix_48/kernel_ridge_cylinder</td>
+      <td>0.077697</td>
+      <td>0.082621</td>
+      <td>0.007048</td>
+      <td>0.007967</td>
+      <td>0.083895</td>
+      <td>0.089215</td>
+      <td>0.029210</td>
+      <td>0.036236</td>
+      <td>1.832204</td>
+      <td>1.845634</td>
+      <td>0.976081</td>
+      <td>0.977427</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>dmd_exact_rank48_k8_field_greedy_8/kernel_ridge_cylinder</td>
+      <td>0.099672</td>
+      <td>0.103803</td>
+      <td>0.011590</td>
+      <td>0.012579</td>
+      <td>0.107624</td>
+      <td>0.112128</td>
+      <td>0.041413</td>
+      <td>0.047981</td>
+      <td>1.989261</td>
+      <td>1.992492</td>
+      <td>0.960667</td>
+      <td>0.961970</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>dmd_exact_rank48_k5_field_greedy_5/kernel_ridge_cylinder</td>
+      <td>0.100629</td>
+      <td>0.105502</td>
+      <td>0.011816</td>
+      <td>0.012995</td>
+      <td>0.108657</td>
+      <td>0.113963</td>
+      <td>0.042493</td>
+      <td>0.050157</td>
+      <td>2.019379</td>
+      <td>2.023619</td>
+      <td>0.959900</td>
+      <td>0.961631</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>gbdt</td>
+      <td>dmd_exact_rank48_k48_prefix_48/gbdt</td>
+      <td>0.101644</td>
+      <td>0.112033</td>
+      <td>0.012088</td>
+      <td>0.014636</td>
+      <td>0.109751</td>
+      <td>0.120898</td>
+      <td>0.054653</td>
+      <td>0.063572</td>
+      <td>1.821694</td>
+      <td>1.826980</td>
+      <td>0.958959</td>
+      <td>0.963385</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>gbdt</td>
+      <td>dmd_exact_rank48_k8_field_greedy_8/gbdt</td>
+      <td>0.115374</td>
+      <td>0.122168</td>
+      <td>0.015540</td>
+      <td>0.017400</td>
+      <td>0.124576</td>
+      <td>0.131870</td>
+      <td>0.062214</td>
+      <td>0.069474</td>
+      <td>1.987986</td>
+      <td>1.990359</td>
+      <td>0.947249</td>
+      <td>0.951259</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>gbdt</td>
+      <td>dmd_exact_rank48_k5_field_greedy_5/gbdt</td>
+      <td>0.116321</td>
+      <td>0.123627</td>
+      <td>0.015799</td>
+      <td>0.017816</td>
+      <td>0.125599</td>
+      <td>0.133445</td>
+      <td>0.062803</td>
+      <td>0.069920</td>
+      <td>2.061394</td>
+      <td>2.064102</td>
+      <td>0.946370</td>
+      <td>0.950834</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>ridge</td>
+      <td>pod_svd_rank64_k64_prefix_64_1/ridge</td>
+      <td>0.154737</td>
+      <td>0.159416</td>
+      <td>0.027933</td>
+      <td>0.029654</td>
+      <td>0.167082</td>
+      <td>0.172202</td>
+      <td>0.107140</td>
+      <td>0.111186</td>
+      <td>1.565334</td>
+      <td>1.580129</td>
+      <td>0.905210</td>
+      <td>0.911381</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>ridge</td>
+      <td>weighted_pod_rank64_k64_prefix_64/ridge</td>
+      <td>0.154737</td>
+      <td>0.159416</td>
+      <td>0.027933</td>
+      <td>0.029654</td>
+      <td>0.167082</td>
+      <td>0.172202</td>
+      <td>0.107140</td>
+      <td>0.111186</td>
+      <td>1.565334</td>
+      <td>1.580129</td>
+      <td>0.905210</td>
+      <td>0.911381</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>elasticnet</td>
+      <td>weighted_pod_rank64_k64_prefix_64/elasticnet</td>
+      <td>0.154743</td>
+      <td>0.159427</td>
+      <td>0.027935</td>
+      <td>0.029658</td>
+      <td>0.167088</td>
+      <td>0.172212</td>
+      <td>0.107036</td>
+      <td>0.111085</td>
+      <td>1.572063</td>
+      <td>1.586865</td>
+      <td>0.905203</td>
+      <td>0.911384</td>
+    </tr>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>elasticnet</td>
+      <td>pod_svd_rank64_k64_prefix_64_1/elasticnet</td>
+      <td>0.154743</td>
+      <td>0.159427</td>
+      <td>0.027935</td>
+      <td>0.029658</td>
+      <td>0.167088</td>
+      <td>0.172212</td>
+      <td>0.107036</td>
+      <td>0.111085</td>
+      <td>1.572063</td>
+      <td>1.586865</td>
+      <td>0.905203</td>
+      <td>0.911384</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>ridge</td>
+      <td>dmd_exact_rank48_k48_prefix_48/ridge</td>
+      <td>0.157303</td>
+      <td>0.161909</td>
+      <td>0.028865</td>
+      <td>0.030588</td>
+      <td>0.169853</td>
+      <td>0.174894</td>
+      <td>0.104809</td>
+      <td>0.108960</td>
+      <td>1.892567</td>
+      <td>1.908253</td>
+      <td>0.902043</td>
+      <td>0.908203</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>elasticnet</td>
+      <td>dmd_exact_rank48_k48_prefix_48/elasticnet</td>
+      <td>0.157307</td>
+      <td>0.161918</td>
+      <td>0.028867</td>
+      <td>0.030592</td>
+      <td>0.169857</td>
+      <td>0.174904</td>
+      <td>0.104818</td>
+      <td>0.108978</td>
+      <td>1.893895</td>
+      <td>1.909572</td>
+      <td>0.902038</td>
+      <td>0.908209</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>elasticnet</td>
+      <td>dmd_exact_rank48_k8_field_greedy_8/elasticnet</td>
+      <td>0.163983</td>
+      <td>0.168642</td>
+      <td>0.031368</td>
+      <td>0.033185</td>
+      <td>0.177065</td>
+      <td>0.182167</td>
+      <td>0.109759</td>
+      <td>0.113782</td>
+      <td>2.023707</td>
+      <td>2.039768</td>
+      <td>0.893549</td>
+      <td>0.900110</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>ridge</td>
+      <td>dmd_exact_rank48_k8_field_greedy_8/ridge</td>
+      <td>0.163987</td>
+      <td>0.168646</td>
+      <td>0.031370</td>
+      <td>0.033187</td>
+      <td>0.177069</td>
+      <td>0.182171</td>
+      <td>0.109761</td>
+      <td>0.113783</td>
+      <td>2.023751</td>
+      <td>2.039837</td>
+      <td>0.893545</td>
+      <td>0.900106</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>elasticnet</td>
+      <td>dmd_exact_rank48_k5_field_greedy_5/elasticnet</td>
+      <td>0.164274</td>
+      <td>0.169277</td>
+      <td>0.031480</td>
+      <td>0.033436</td>
+      <td>0.177380</td>
+      <td>0.182853</td>
+      <td>0.110111</td>
+      <td>0.114887</td>
+      <td>2.011239</td>
+      <td>2.011352</td>
+      <td>0.893170</td>
+      <td>0.899508</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>ridge</td>
+      <td>dmd_exact_rank48_k5_field_greedy_5/ridge</td>
+      <td>0.164276</td>
+      <td>0.169279</td>
+      <td>0.031481</td>
+      <td>0.033437</td>
+      <td>0.177382</td>
+      <td>0.182855</td>
+      <td>0.110112</td>
+      <td>0.114888</td>
+      <td>2.011051</td>
+      <td>2.011152</td>
+      <td>0.893167</td>
+      <td>0.899506</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Learning Graphs</h2>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_model_r2.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_model_r2.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_model_mse.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_model_mse.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_best_r2_vs_re.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_best_r2_vs_re.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_best_mse_vs_re.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_best_mse_vs_re.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0006.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0006.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0034.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0034.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0055.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0055.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0003.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0003.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0031.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0031.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0052.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_pod_svd_rank64_k64_prefix_64_1_kernel_ridge_cylinder_case_0052.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0006.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0006.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0034.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0034.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0055.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0055.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0003.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0003.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0031.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0031.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0052.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_weighted_pod_rank64_k64_prefix_64_kernel_ridge_cylinder_case_0052.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0006.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0006.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0034.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0034.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0055.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0055.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0003.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0003.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0031.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0031.png</figcaption></figure>
+<figure style='display:inline-block;vertical-align:top;width:48%;min-width:360px;margin:8px'><img src='learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0052.png' style='width:100%;border:1px solid #ddd'><figcaption>learning_parity_dmd_exact_rank48_k48_prefix_48_kernel_ridge_cylinder_case_0052.png</figcaption></figure></body></html>

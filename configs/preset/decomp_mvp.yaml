@@ -1,0 +1,50 @@
+workflow: decomp_compare
+seed: 42
+project:
+  name: nsmd
+  output_root: runs
+  run_name: decomp_compare
+dataset: ${load:dataset/csv_tables}
+domain: ${load:domain/rectangle}
+eval: ${load:eval/default}
+viz: ${load:viz/default}
+rank_sweep:
+  enabled: true
+  k_list: [4, 8, 16, 24, 32]
+cases:
+  - name: pod_svd
+    mode_preprocess: basic
+    decompose: pod_svd
+  - name: masked_pod
+    mode_preprocess: basic
+    decompose: masked_pod
+  - name: weighted_pod
+    mode_preprocess: basic
+    decompose: weighted_pod
+  - name: windowed_pod
+    mode_preprocess: basic
+    decompose: windowed_pod
+  - name: dmd_exact
+    mode_preprocess: basic
+    decompose: dmd_exact
+  - name: dmd_optimized
+    mode_preprocess: basic
+    decompose: dmd_optimized
+  - name: windowed_dmd
+    mode_preprocess: basic
+    decompose: windowed_dmd
+  - name: dct2
+    mode_preprocess: rectangle_basic
+    decompose: dct2
+  - name: fft2
+    mode_preprocess: rectangle_basic
+    decompose: fft2
+  - name: zernike
+    mode_preprocess: disk_basic
+    decompose: zernike
+  - name: bop_dmd
+    mode_preprocess: basic
+    decompose: bop_dmd
+  - name: mrdmd
+    mode_preprocess: basic
+    decompose: mrdmd

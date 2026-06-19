@@ -1,0 +1,4 @@
+name: gpr
+max_train_rows: 5000
+max_targets: 64
+alpha: 1e-6

@@ -1,0 +1,631 @@
+<html><meta charset='utf-8'><body><h1>Cylinder Flow u_star Full Pipeline Report</h1>
+<h2>Interpretation Summary</h2><p>考察用に整理した要約レポート: <a href='interpretation/interpretation_report.html'>interpretation_report.html</a></p>
+<h2>Dataset Split</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>split</th>
+      <th>count</th>
+      <th>min</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>test</td>
+      <td>8</td>
+      <td>104.875</td>
+      <td>141.625</td>
+    </tr>
+    <tr>
+      <td>train</td>
+      <td>40</td>
+      <td>100.375</td>
+      <td>140.875</td>
+    </tr>
+    <tr>
+      <td>val</td>
+      <td>8</td>
+      <td>102.625</td>
+      <td>139.375</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Decomposition Leaderboard</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>case</th>
+      <th>status</th>
+      <th>n_samples</th>
+      <th>fit_time_sec</th>
+      <th>transform_time_sec</th>
+      <th>rank</th>
+      <th>is_complex</th>
+      <th>method_note</th>
+      <th>inverse_note</th>
+      <th>test_rel_l2_mean</th>
+      <th>test_rel_l2_p95</th>
+      <th>test_mse_mean</th>
+      <th>test_mse_p95</th>
+      <th>test_rmse_mean</th>
+      <th>test_rmse_p95</th>
+      <th>test_mae_mean</th>
+      <th>test_mae_p95</th>
+      <th>test_max_abs_mean</th>
+      <th>test_max_abs_p95</th>
+      <th>test_r2_mean</th>
+      <th>test_r2_p95</th>
+      <th>test_boundary_rel_l2_mean</th>
+      <th>test_boundary_rel_l2_p95</th>
+      <th>test_interior_rel_l2_mean</th>
+      <th>test_interior_rel_l2_p95</th>
+      <th>train_rel_l2_mean</th>
+      <th>train_rel_l2_p95</th>
+      <th>train_mse_mean</th>
+      <th>train_mse_p95</th>
+      <th>train_rmse_mean</th>
+      <th>train_rmse_p95</th>
+      <th>train_mae_mean</th>
+      <th>train_mae_p95</th>
+      <th>train_max_abs_mean</th>
+      <th>train_max_abs_p95</th>
+      <th>train_r2_mean</th>
+      <th>train_r2_p95</th>
+      <th>train_boundary_rel_l2_mean</th>
+      <th>train_boundary_rel_l2_p95</th>
+      <th>train_interior_rel_l2_mean</th>
+      <th>train_interior_rel_l2_p95</th>
+      <th>val_rel_l2_mean</th>
+      <th>val_rel_l2_p95</th>
+      <th>val_mse_mean</th>
+      <th>val_mse_p95</th>
+      <th>val_rmse_mean</th>
+      <th>val_rmse_p95</th>
+      <th>val_mae_mean</th>
+      <th>val_mae_p95</th>
+      <th>val_max_abs_mean</th>
+      <th>val_max_abs_p95</th>
+      <th>val_r2_mean</th>
+      <th>val_r2_p95</th>
+      <th>val_boundary_rel_l2_mean</th>
+      <th>val_boundary_rel_l2_p95</th>
+      <th>val_interior_rel_l2_mean</th>
+      <th>val_interior_rel_l2_p95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>OK</td>
+      <td>56</td>
+      <td>1.437507</td>
+      <td>8.754357</td>
+      <td>64</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000756</td>
+      <td>0.001192</td>
+      <td>7.446586e-07</td>
+      <td>0.000002</td>
+      <td>0.000817</td>
+      <td>0.001287</td>
+      <td>0.000455</td>
+      <td>0.000651</td>
+      <td>0.020731</td>
+      <td>0.046527</td>
+      <td>0.999997</td>
+      <td>0.999999</td>
+      <td>0.000709</td>
+      <td>0.001196</td>
+      <td>0.000762</td>
+      <td>0.001191</td>
+      <td>0.000720</td>
+      <td>0.001044</td>
+      <td>6.309115e-07</td>
+      <td>0.000001</td>
+      <td>0.000777</td>
+      <td>0.001127</td>
+      <td>0.000449</td>
+      <td>0.000630</td>
+      <td>0.016489</td>
+      <td>0.027156</td>
+      <td>0.999998</td>
+      <td>0.999999</td>
+      <td>0.000671</td>
+      <td>0.001033</td>
+      <td>0.000726</td>
+      <td>0.001046</td>
+      <td>0.000746</td>
+      <td>0.000934</td>
+      <td>6.761416e-07</td>
+      <td>0.000001</td>
+      <td>0.000806</td>
+      <td>0.001008</td>
+      <td>0.000454</td>
+      <td>0.000562</td>
+      <td>0.018330</td>
+      <td>0.026920</td>
+      <td>0.999998</td>
+      <td>0.999999</td>
+      <td>0.000682</td>
+      <td>0.000916</td>
+      <td>0.000754</td>
+      <td>0.000950</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>OK</td>
+      <td>56</td>
+      <td>1.505789</td>
+      <td>8.215663</td>
+      <td>64</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000756</td>
+      <td>0.001192</td>
+      <td>7.446586e-07</td>
+      <td>0.000002</td>
+      <td>0.000817</td>
+      <td>0.001287</td>
+      <td>0.000455</td>
+      <td>0.000651</td>
+      <td>0.020731</td>
+      <td>0.046527</td>
+      <td>0.999997</td>
+      <td>0.999999</td>
+      <td>0.000709</td>
+      <td>0.001196</td>
+      <td>0.000762</td>
+      <td>0.001191</td>
+      <td>0.000720</td>
+      <td>0.001044</td>
+      <td>6.309115e-07</td>
+      <td>0.000001</td>
+      <td>0.000777</td>
+      <td>0.001127</td>
+      <td>0.000449</td>
+      <td>0.000630</td>
+      <td>0.016489</td>
+      <td>0.027156</td>
+      <td>0.999998</td>
+      <td>0.999999</td>
+      <td>0.000671</td>
+      <td>0.001033</td>
+      <td>0.000726</td>
+      <td>0.001046</td>
+      <td>0.000746</td>
+      <td>0.000934</td>
+      <td>6.761416e-07</td>
+      <td>0.000001</td>
+      <td>0.000806</td>
+      <td>0.001008</td>
+      <td>0.000454</td>
+      <td>0.000562</td>
+      <td>0.018330</td>
+      <td>0.026920</td>
+      <td>0.999998</td>
+      <td>0.999999</td>
+      <td>0.000682</td>
+      <td>0.000916</td>
+      <td>0.000754</td>
+      <td>0.000950</td>
+    </tr>
+    <tr>
+      <td>windowed_pod_rank32_w48_s24</td>
+      <td>OK</td>
+      <td>56</td>
+      <td>4.820676</td>
+      <td>7.368628</td>
+      <td>32</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>Learned-coefficient inverse uses the first window basis approximation.</td>
+      <td>0.002107</td>
+      <td>0.003122</td>
+      <td>5.634690e-06</td>
+      <td>0.000012</td>
+      <td>0.002275</td>
+      <td>0.003371</td>
+      <td>0.000811</td>
+      <td>0.001176</td>
+      <td>0.062986</td>
+      <td>0.087429</td>
+      <td>0.999981</td>
+      <td>0.999991</td>
+      <td>0.002427</td>
+      <td>0.003618</td>
+      <td>0.002058</td>
+      <td>0.003057</td>
+      <td>0.002075</td>
+      <td>0.003102</td>
+      <td>5.361940e-06</td>
+      <td>0.000011</td>
+      <td>0.002241</td>
+      <td>0.003350</td>
+      <td>0.000811</td>
+      <td>0.001155</td>
+      <td>0.063325</td>
+      <td>0.092540</td>
+      <td>0.999982</td>
+      <td>0.999991</td>
+      <td>0.002385</td>
+      <td>0.003489</td>
+      <td>0.002028</td>
+      <td>0.003027</td>
+      <td>0.002096</td>
+      <td>0.002897</td>
+      <td>5.432123e-06</td>
+      <td>0.000010</td>
+      <td>0.002263</td>
+      <td>0.003128</td>
+      <td>0.000815</td>
+      <td>0.001091</td>
+      <td>0.063080</td>
+      <td>0.087576</td>
+      <td>0.999982</td>
+      <td>0.999991</td>
+      <td>0.002384</td>
+      <td>0.003353</td>
+      <td>0.002051</td>
+      <td>0.002828</td>
+    </tr>
+    <tr>
+      <td>windowed_dmd_rank24_w48_s24</td>
+      <td>OK</td>
+      <td>56</td>
+      <td>29.674043</td>
+      <td>16.469865</td>
+      <td>24</td>
+      <td>True</td>
+      <td>NaN</td>
+      <td>Learned-coefficient inverse uses the first window basis approximation.</td>
+      <td>0.062057</td>
+      <td>0.062168</td>
+      <td>4.490005e-03</td>
+      <td>0.004506</td>
+      <td>0.067007</td>
+      <td>0.067129</td>
+      <td>0.005839</td>
+      <td>0.006411</td>
+      <td>2.058770</td>
+      <td>2.058770</td>
+      <td>0.984761</td>
+      <td>0.984813</td>
+      <td>0.084625</td>
+      <td>0.084917</td>
+      <td>0.058272</td>
+      <td>0.058397</td>
+      <td>0.062061</td>
+      <td>0.062217</td>
+      <td>4.489728e-03</td>
+      <td>0.004508</td>
+      <td>0.067005</td>
+      <td>0.067139</td>
+      <td>0.005842</td>
+      <td>0.006485</td>
+      <td>2.058770</td>
+      <td>2.058770</td>
+      <td>0.984749</td>
+      <td>0.984814</td>
+      <td>0.084667</td>
+      <td>0.085060</td>
+      <td>0.058271</td>
+      <td>0.058409</td>
+      <td>0.062060</td>
+      <td>0.062175</td>
+      <td>4.489793e-03</td>
+      <td>0.004504</td>
+      <td>0.067006</td>
+      <td>0.067111</td>
+      <td>0.005840</td>
+      <td>0.006320</td>
+      <td>2.058770</td>
+      <td>2.058770</td>
+      <td>0.984751</td>
+      <td>0.984813</td>
+      <td>0.084658</td>
+      <td>0.084982</td>
+      <td>0.058272</td>
+      <td>0.058385</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>OK</td>
+      <td>56</td>
+      <td>1.945081</td>
+      <td>11.706157</td>
+      <td>48</td>
+      <td>True</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.065842</td>
+      <td>0.065881</td>
+      <td>5.054395e-03</td>
+      <td>0.005058</td>
+      <td>0.071094</td>
+      <td>0.071116</td>
+      <td>0.009414</td>
+      <td>0.009502</td>
+      <td>1.787877</td>
+      <td>1.787877</td>
+      <td>0.982845</td>
+      <td>0.982900</td>
+      <td>0.098933</td>
+      <td>0.099255</td>
+      <td>0.059874</td>
+      <td>0.059903</td>
+      <td>0.065847</td>
+      <td>0.065915</td>
+      <td>5.054245e-03</td>
+      <td>0.005057</td>
+      <td>0.071093</td>
+      <td>0.071116</td>
+      <td>0.009410</td>
+      <td>0.009499</td>
+      <td>1.787877</td>
+      <td>1.787877</td>
+      <td>0.982832</td>
+      <td>0.982902</td>
+      <td>0.098984</td>
+      <td>0.099366</td>
+      <td>0.059875</td>
+      <td>0.059916</td>
+      <td>0.065846</td>
+      <td>0.065897</td>
+      <td>5.054289e-03</td>
+      <td>0.005056</td>
+      <td>0.071094</td>
+      <td>0.071107</td>
+      <td>0.009412</td>
+      <td>0.009465</td>
+      <td>1.787877</td>
+      <td>1.787877</td>
+      <td>0.982833</td>
+      <td>0.982900</td>
+      <td>0.098975</td>
+      <td>0.099305</td>
+      <td>0.059875</td>
+      <td>0.059901</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Selected Decomposers and k</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>case</th>
+      <th>selected_k</th>
+      <th>mode_set</th>
+      <th>selection_method</th>
+      <th>selection_note</th>
+      <th>knee_val_rel_l2</th>
+      <th>knee_test_rel_l2</th>
+      <th>decomp_test_rel_l2_mean</th>
+      <th>decomp_test_rel_l2_p95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>64</td>
+      <td>prefix_64</td>
+      <td>prefix</td>
+      <td>prefix knee within 2% of best val_rel_l2</td>
+      <td>0.000746</td>
+      <td>0.000756</td>
+      <td>0.000756</td>
+      <td>0.001192</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>64</td>
+      <td>prefix_64</td>
+      <td>prefix</td>
+      <td>prefix knee within 2% of best val_rel_l2</td>
+      <td>0.000746</td>
+      <td>0.000756</td>
+      <td>0.000756</td>
+      <td>0.001192</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>48</td>
+      <td>prefix_48</td>
+      <td>prefix</td>
+      <td>prefix knee within 2% of best val_rel_l2</td>
+      <td>0.065846</td>
+      <td>0.065842</td>
+      <td>0.065842</td>
+      <td>0.065881</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>5</td>
+      <td>field_greedy_5</td>
+      <td>field_greedy</td>
+      <td>DMD field-space greedy candidate</td>
+      <td>0.101221</td>
+      <td>0.101351</td>
+      <td>0.065842</td>
+      <td>0.065881</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>8</td>
+      <td>field_greedy_8</td>
+      <td>field_greedy</td>
+      <td>DMD field-space greedy candidate</td>
+      <td>0.099150</td>
+      <td>0.099408</td>
+      <td>0.065842</td>
+      <td>0.065881</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Learning Overall Leaderboard</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>decomposer</th>
+      <th>selected_k</th>
+      <th>mode_set</th>
+      <th>selection_method</th>
+      <th>model</th>
+      <th>val_field_rel_l2_mean</th>
+      <th>val_field_rel_l2_p95</th>
+      <th>test_field_rel_l2_mean</th>
+      <th>test_field_rel_l2_p95</th>
+      <th>test_coeff_r2</th>
+      <th>train_run</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>pod_svd_rank64</td>
+      <td>64</td>
+      <td>prefix_64</td>
+      <td>prefix</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>0.049473</td>
+      <td>0.055878</td>
+      <td>0.049279</td>
+      <td>0.058541</td>
+      <td>0.908926</td>
+      <td>C:\Users\user\Desktop\nsmd_project\runs\cylinder_flow_u_star_full\train_compare\train_pod_svd_rank64_k64_prefix_64_1</td>
+    </tr>
+    <tr>
+      <td>weighted_pod_rank64</td>
+      <td>64</td>
+      <td>prefix_64</td>
+      <td>prefix</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>0.049473</td>
+      <td>0.055878</td>
+      <td>0.049279</td>
+      <td>0.058541</td>
+      <td>0.908926</td>
+      <td>C:\Users\user\Desktop\nsmd_project\runs\cylinder_flow_u_star_full\train_compare\train_weighted_pod_rank64_k64_prefix_64</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>48</td>
+      <td>prefix_48</td>
+      <td>prefix</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>0.077807</td>
+      <td>0.080912</td>
+      <td>0.077697</td>
+      <td>0.082621</td>
+      <td>0.871130</td>
+      <td>C:\Users\user\Desktop\nsmd_project\runs\cylinder_flow_u_star_full\train_compare\train_dmd_exact_rank48_k48_prefix_48</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>8</td>
+      <td>field_greedy_8</td>
+      <td>field_greedy</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>0.099597</td>
+      <td>0.101984</td>
+      <td>0.099672</td>
+      <td>0.103803</td>
+      <td>0.910045</td>
+      <td>C:\Users\user\Desktop\nsmd_project\runs\cylinder_flow_u_star_full\train_compare\train_dmd_exact_rank48_k8_field_greedy_8</td>
+    </tr>
+    <tr>
+      <td>dmd_exact_rank48</td>
+      <td>5</td>
+      <td>field_greedy_5</td>
+      <td>field_greedy</td>
+      <td>kernel_ridge_cylinder</td>
+      <td>0.100546</td>
+      <td>0.103621</td>
+      <td>0.100629</td>
+      <td>0.105502</td>
+      <td>0.912591</td>
+      <td>C:\Users\user\Desktop\nsmd_project\runs\cylinder_flow_u_star_full\train_compare\train_dmd_exact_rank48_k5_field_greedy_5</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Inference at Re=121.0</h2>
+<pre>{
+  &quot;model_case&quot;: &quot;kernel_ridge_cylinder&quot;,
+  &quot;upstream_case&quot;: &quot;pod_svd_rank64&quot;,
+  &quot;condition&quot;: {
+    &quot;Re_case&quot;: 121.0
+  },
+  &quot;n_time&quot;: 194,
+  &quot;time_start&quot;: 0.0,
+  &quot;time_stop&quot;: 7.0,
+  &quot;feature_names&quot;: [
+    &quot;Re_case&quot;,
+    &quot;t&quot;,
+    &quot;t2&quot;,
+    &quot;sin_2pi_t&quot;,
+    &quot;cos_2pi_t&quot;
+  ],
+  &quot;train_run&quot;: &quot;C:\\Users\\user\\Desktop\\nsmd_project\\runs\\cylinder_flow_u_star_full\\train_compare\\train_pod_svd_rank64_k64_prefix_64_1&quot;,
+  &quot;upstream_decomp_run&quot;: &quot;C:\\Users\\user\\Desktop\\nsmd_project\\runs\\cylinder_flow_u_star_full\\decomp_compare\\decomp_compare_2&quot;
+}</pre>
+<p>Prediction CSV: ../infer_single/infer_current_best/outputs/pred_field.csv</p>
+<h2>Representative Decomposition Animations</h2>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/pod_svd_rank64/plots/case_0006_animation.gif' width='720'><figcaption>case_0006_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/pod_svd_rank64/plots/case_0034_animation.gif' width='720'><figcaption>case_0034_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/pod_svd_rank64/plots/case_0055_animation.gif' width='720'><figcaption>case_0055_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/pod_svd_rank64/plots/case_0003_animation.gif' width='720'><figcaption>case_0003_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/pod_svd_rank64/plots/case_0031_animation.gif' width='720'><figcaption>case_0031_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/pod_svd_rank64/plots/case_0052_animation.gif' width='720'><figcaption>case_0052_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/weighted_pod_rank64/plots/case_0006_animation.gif' width='720'><figcaption>case_0006_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/weighted_pod_rank64/plots/case_0034_animation.gif' width='720'><figcaption>case_0034_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/weighted_pod_rank64/plots/case_0055_animation.gif' width='720'><figcaption>case_0055_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/weighted_pod_rank64/plots/case_0003_animation.gif' width='720'><figcaption>case_0003_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/weighted_pod_rank64/plots/case_0031_animation.gif' width='720'><figcaption>case_0031_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/weighted_pod_rank64/plots/case_0052_animation.gif' width='720'><figcaption>case_0052_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_pod_rank32_w48_s24/plots/case_0006_animation.gif' width='720'><figcaption>case_0006_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_pod_rank32_w48_s24/plots/case_0034_animation.gif' width='720'><figcaption>case_0034_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_pod_rank32_w48_s24/plots/case_0055_animation.gif' width='720'><figcaption>case_0055_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_pod_rank32_w48_s24/plots/case_0003_animation.gif' width='720'><figcaption>case_0003_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_pod_rank32_w48_s24/plots/case_0031_animation.gif' width='720'><figcaption>case_0031_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_pod_rank32_w48_s24/plots/case_0052_animation.gif' width='720'><figcaption>case_0052_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_dmd_rank24_w48_s24/plots/case_0006_animation.gif' width='720'><figcaption>case_0006_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_dmd_rank24_w48_s24/plots/case_0034_animation.gif' width='720'><figcaption>case_0034_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_dmd_rank24_w48_s24/plots/case_0055_animation.gif' width='720'><figcaption>case_0055_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_dmd_rank24_w48_s24/plots/case_0003_animation.gif' width='720'><figcaption>case_0003_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_dmd_rank24_w48_s24/plots/case_0031_animation.gif' width='720'><figcaption>case_0031_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/windowed_dmd_rank24_w48_s24/plots/case_0052_animation.gif' width='720'><figcaption>case_0052_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/dmd_exact_rank48/plots/case_0006_animation.gif' width='720'><figcaption>case_0006_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/dmd_exact_rank48/plots/case_0034_animation.gif' width='720'><figcaption>case_0034_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/dmd_exact_rank48/plots/case_0055_animation.gif' width='720'><figcaption>case_0055_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/dmd_exact_rank48/plots/case_0003_animation.gif' width='720'><figcaption>case_0003_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/dmd_exact_rank48/plots/case_0031_animation.gif' width='720'><figcaption>case_0031_animation</figcaption></figure>
+<figure><img src='../decomp_compare/decomp_compare_2/cases/dmd_exact_rank48/plots/case_0052_animation.gif' width='720'><figcaption>case_0052_animation</figcaption></figure>
+<h2>Best Learning Animations</h2>
+<figure><img src='learning_best_animations/dmd_exact_rank48_kernel_ridge_cylinder_case_0052.gif' width='720'><figcaption>dmd_exact_rank48_kernel_ridge_cylinder_case_0052</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_kernel_ridge_cylinder_case_0031.gif' width='720'><figcaption>dmd_exact_rank48_kernel_ridge_cylinder_case_0031</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_kernel_ridge_cylinder_case_0003.gif' width='720'><figcaption>dmd_exact_rank48_kernel_ridge_cylinder_case_0003</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_kernel_ridge_cylinder_case_0055.gif' width='720'><figcaption>dmd_exact_rank48_kernel_ridge_cylinder_case_0055</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_kernel_ridge_cylinder_case_0034.gif' width='720'><figcaption>dmd_exact_rank48_kernel_ridge_cylinder_case_0034</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_kernel_ridge_cylinder_case_0006.gif' width='720'><figcaption>dmd_exact_rank48_kernel_ridge_cylinder_case_0006</figcaption></figure>
+<figure><img src='learning_best_animations/weighted_pod_rank64_kernel_ridge_cylinder_case_0052.gif' width='720'><figcaption>weighted_pod_rank64_kernel_ridge_cylinder_case_0052</figcaption></figure>
+<figure><img src='learning_best_animations/weighted_pod_rank64_kernel_ridge_cylinder_case_0031.gif' width='720'><figcaption>weighted_pod_rank64_kernel_ridge_cylinder_case_0031</figcaption></figure>
+<figure><img src='learning_best_animations/weighted_pod_rank64_kernel_ridge_cylinder_case_0003.gif' width='720'><figcaption>weighted_pod_rank64_kernel_ridge_cylinder_case_0003</figcaption></figure>
+<figure><img src='learning_best_animations/weighted_pod_rank64_kernel_ridge_cylinder_case_0055.gif' width='720'><figcaption>weighted_pod_rank64_kernel_ridge_cylinder_case_0055</figcaption></figure>
+<figure><img src='learning_best_animations/weighted_pod_rank64_kernel_ridge_cylinder_case_0034.gif' width='720'><figcaption>weighted_pod_rank64_kernel_ridge_cylinder_case_0034</figcaption></figure>
+<figure><img src='learning_best_animations/weighted_pod_rank64_kernel_ridge_cylinder_case_0006.gif' width='720'><figcaption>weighted_pod_rank64_kernel_ridge_cylinder_case_0006</figcaption></figure>
+<figure><img src='learning_best_animations/pod_svd_rank64_kernel_ridge_cylinder_case_0052.gif' width='720'><figcaption>pod_svd_rank64_kernel_ridge_cylinder_case_0052</figcaption></figure>
+<figure><img src='learning_best_animations/pod_svd_rank64_kernel_ridge_cylinder_case_0031.gif' width='720'><figcaption>pod_svd_rank64_kernel_ridge_cylinder_case_0031</figcaption></figure>
+<figure><img src='learning_best_animations/pod_svd_rank64_kernel_ridge_cylinder_case_0003.gif' width='720'><figcaption>pod_svd_rank64_kernel_ridge_cylinder_case_0003</figcaption></figure>
+<figure><img src='learning_best_animations/pod_svd_rank64_kernel_ridge_cylinder_case_0055.gif' width='720'><figcaption>pod_svd_rank64_kernel_ridge_cylinder_case_0055</figcaption></figure>
+<figure><img src='learning_best_animations/pod_svd_rank64_kernel_ridge_cylinder_case_0034.gif' width='720'><figcaption>pod_svd_rank64_kernel_ridge_cylinder_case_0034</figcaption></figure>
+<figure><img src='learning_best_animations/pod_svd_rank64_kernel_ridge_cylinder_case_0006.gif' width='720'><figcaption>pod_svd_rank64_kernel_ridge_cylinder_case_0006</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_elasticnet_case_0052.gif' width='720'><figcaption>dmd_exact_rank48_elasticnet_case_0052</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_elasticnet_case_0031.gif' width='720'><figcaption>dmd_exact_rank48_elasticnet_case_0031</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_elasticnet_case_0003.gif' width='720'><figcaption>dmd_exact_rank48_elasticnet_case_0003</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_elasticnet_case_0055.gif' width='720'><figcaption>dmd_exact_rank48_elasticnet_case_0055</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_elasticnet_case_0034.gif' width='720'><figcaption>dmd_exact_rank48_elasticnet_case_0034</figcaption></figure>
+<figure><img src='learning_best_animations/dmd_exact_rank48_elasticnet_case_0006.gif' width='720'><figcaption>dmd_exact_rank48_elasticnet_case_0006</figcaption></figure>
+<h2>Inference Animation</h2>
+<figure><img src='../infer_single/infer_current_best/plots/pred_animation.gif' width='720'><figcaption>Re=121.0 prediction</figcaption></figure></body></html>
